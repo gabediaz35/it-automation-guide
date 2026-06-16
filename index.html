@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 IT Tasks You Can Automate With Claude Today</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --red:   #8B5CF6;
+            --cream: #F5EDD8;
+            --dark:  #1C0A02;
+            --muted: #7A4F3E;
+            --code-bg: #1A1A2E;
+            --code-text: #CDD6F4;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            font-size: 17px;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── STICKY HEADER ── */
+        .site-header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            background: var(--cream);
+            border-bottom: 2px solid var(--dark);
+            padding: 12px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            opacity: 0;
+            transform: translateY(-100%);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .site-header.visible { opacity: 1; transform: translateY(0); }
+        .header-brand {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 800;
+            font-size: 15px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--dark);
+        }
+        .header-tag {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            border: 2px solid var(--dark);
+            padding: 3px 10px;
+            color: var(--dark);
+        }
+
+        /* ── SHARED ── */
+        .container { max-width: 800px; margin: 0 auto; padding: 0 32px; }
+
+        /* ── HERO (red) ── */
+        .hero {
+            background: var(--red);
+            padding: 100px 0 64px;
+        }
+        .hero-inner { max-width: 800px; margin: 0 auto; padding: 0 32px; }
+
+        .outline-tag {
+            display: inline-block;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            border: 2px solid var(--cream);
+            color: var(--cream);
+            padding: 4px 12px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-size: clamp(56px, 10vw, 96px);
+            line-height: 0.95;
+            text-transform: uppercase;
+            color: var(--cream);
+            letter-spacing: -0.01em;
+            margin-bottom: 28px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: rgba(245,237,216,0.82);
+            max-width: 580px;
+            line-height: 1.65;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .stat-item { }
+        .stat-num {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--cream);
+            line-height: 1;
+            display: block;
+        }
+        .stat-lbl {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(245,237,216,0.6);
+            margin-top: 2px;
+            display: block;
+        }
+
+        /* ── INTRO (cream) ── */
+        .intro {
+            background: var(--cream);
+            padding: 64px 0;
+            border-top: 3px solid var(--dark);
+            border-bottom: 3px solid var(--dark);
+        }
+        .intro p {
+            font-size: 17px;
+            color: var(--dark);
+            line-height: 1.75;
+            margin-bottom: 20px;
+            max-width: 640px;
+        }
+        .intro p:last-child { margin-bottom: 0; }
+        .intro strong { font-weight: 700; }
+
+        /* ── MOVE HEADER (red) ── */
+        .move-header-section {
+            background: var(--red);
+            padding: 28px 0;
+            border-top: 3px solid var(--dark);
+            border-bottom: 3px solid var(--dark);
+        }
+        .move-label-bar {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .move-num-tag {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            border: 2px solid var(--cream);
+            color: var(--cream);
+            padding: 4px 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .move-header-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(22px, 4vw, 32px);
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--cream);
+            letter-spacing: 0.03em;
+        }
+        .move-sub-tag {
+            margin-left: auto;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            border: 2px solid rgba(245,237,216,0.4);
+            color: rgba(245,237,216,0.6);
+            padding: 3px 10px;
+            white-space: nowrap;
+        }
+
+        /* ── MOVE CONTENT (cream) ── */
+        .move-content-section {
+            background: var(--cream);
+            padding: 52px 0 56px;
+            border-bottom: 3px solid var(--dark);
+        }
+
+        .move-what {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+        .move-why {
+            font-size: 16px;
+            color: var(--muted);
+            margin-bottom: 32px;
+            max-width: 640px;
+        }
+
+        /* Code blocks */
+        .code-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+        .code-block-wrapper { position: relative; margin-bottom: 28px; }
+        .code-block {
+            background: var(--code-bg);
+            border-radius: 0;
+            border: 2px solid var(--dark);
+            padding: 22px 52px 22px 22px;
+            position: relative;
+            overflow-x: auto;
+        }
+        .code-block code {
+            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--code-text);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px; right: 10px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.14);
+            color: rgba(255,255,255,0.5);
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+            border-radius: 0;
+        }
+        .copy-btn:hover { background: rgba(255,255,255,0.14); color: white; }
+        .copy-btn.copied { background: rgba(184,51,40,0.35); border-color: rgba(184,51,40,0.6); color: #f5a89a; }
+
+        /* Before / After */
+        .example-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+        .example-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 2px solid var(--dark);
+            overflow: hidden;
+        }
+        .example-col { padding: 18px 20px; }
+        .example-col:first-child { border-right: 2px solid var(--dark); }
+        .example-col-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+        .example-col.before { background: #F5F0FF; }
+        .example-col.before .example-col-label { color: #8B5CF6; }
+        .example-col.after { background: #EFF8F2; }
+        .example-col.after .example-col-label { color: #1A7A40; }
+        .example-col p { font-size: 14px; line-height: 1.55; color: var(--dark); }
+
+        /* ── MASTER PROMPT (red) ── */
+        .master-section {
+            background: var(--red);
+            padding: 64px 0;
+            border-top: 3px solid var(--dark);
+            border-bottom: 3px solid var(--dark);
+        }
+        .master-section .outline-tag { margin-bottom: 16px; }
+        .master-section h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--cream);
+            letter-spacing: 0.01em;
+            line-height: 1;
+            margin-bottom: 14px;
+        }
+        .master-section > .container > p {
+            font-size: 16px;
+            color: rgba(245,237,216,0.75);
+            max-width: 560px;
+            margin-bottom: 28px;
+        }
+        .master-section .code-block {
+            background: rgba(0,0,0,0.35);
+            border-color: rgba(245,237,216,0.2);
+        }
+
+        /* ── CTA (cream) ── */
+        .cta-section {
+            background: var(--cream);
+            padding: 72px 0 80px;
+            border-bottom: 3px solid var(--dark);
+        }
+        .cta-section h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--dark);
+            letter-spacing: 0.01em;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .cta-section > .container > p {
+            font-size: 17px;
+            color: var(--muted);
+            max-width: 520px;
+            margin-bottom: 40px;
+        }
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 0;
+            border: 2px solid var(--dark);
+            margin-bottom: 36px;
+        }
+        .challenge-card {
+            padding: 22px 20px;
+            border-right: 2px solid var(--dark);
+        }
+        .challenge-card:last-child { border-right: none; }
+        .challenge-day {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--red);
+            margin-bottom: 8px;
+            display: block;
+        }
+        .challenge-card p { font-size: 13.5px; color: var(--dark); line-height: 1.5; }
+
+        .cta-note { font-size: 14px; color: var(--muted); }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--dark);
+            padding: 20px 32px;
+            text-align: center;
+            font-size: 13px;
+            color: rgba(245,237,216,0.5);
+            font-family: 'Barlow Condensed', sans-serif;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 600px) {
+            .hero { padding: 88px 0 48px; }
+            .move-label-bar { flex-wrap: wrap; gap: 10px; }
+            .move-sub-tag { margin-left: 0; }
+            .example-box { grid-template-columns: 1fr; }
+            .example-col:first-child { border-right: none; border-bottom: 2px solid var(--dark); }
+            .challenge-grid { grid-template-columns: 1fr 1fr; }
+            .challenge-card { border-bottom: 2px solid var(--dark); }
+            .challenge-card:nth-child(odd) { border-right: 2px solid var(--dark); }
+            .challenge-card:nth-child(even) { border-right: none; }
+            .challenge-card:nth-last-child(-n+2) { border-bottom: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sticky Header -->
+<header class="site-header" id="site-header">
+    <span class="header-brand">IT Automation with Claude</span>
+    <span class="header-tag">Free Guide</span>
+</header>
+
+<!-- ═══════════════════════════════ HERO (red) ═══════════════════════════════ -->
+<section class="hero">
+    <div class="hero-inner">
+        <span class="outline-tag">Free Guide</span>
+        <h1>4 IT Tasks<br>You Can<br>Automate<br>Today</h1>
+        <p>Stop doing the same work twice. These four moves cut hours of repetitive IT work — using nothing but a good prompt and Claude.</p>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-num">4</span>
+                <span class="stat-lbl">Automation Moves</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">~2 min</span>
+                <span class="stat-lbl">Per Prompt</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">0</span>
+                <span class="stat-lbl">Code Required</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════ INTRO (cream) ═══════════════════════════ -->
+<section class="intro">
+    <div class="container">
+        <p>Most IT teams use Claude like a search engine. They paste a question, get an answer, paste another question. Useful, but not leverage.</p>
+        <p>The teams saving hours every week do the opposite. They spend two minutes <strong>framing the task correctly up front</strong>, then let Claude run. These four automations are where that shift is most concrete — copy the prompt, swap in your data, done.</p>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════ MOVE 1 HEADER (red) ══════════════════════ -->
+<section class="move-header-section">
+    <div class="container">
+        <div class="move-label-bar">
+            <span class="move-num-tag">Move 1</span>
+            <span class="move-header-title">Incident Triage &amp; Summary</span>
+            <span class="move-sub-tag">Ops &amp; On-Call</span>
+        </div>
+    </div>
+</section>
+
+<!-- Move 1 Content (cream) -->
+<section class="move-content-section">
+    <div class="container">
+        <p class="move-what">What it is: Paste raw alert data or logs into Claude and get a structured incident summary — severity, blast radius, and next steps — in seconds.</p>
+        <p class="move-why">Why it matters: The first 10 minutes of an incident are chaos. Everyone reads the same raw logs and forms the same mental model separately. This prompt does that work once, instantly, for the whole team.</p>
+
+        <div class="code-block-wrapper">
+            <p class="code-label">Copy-paste prompt</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <code>You are a senior IT incident responder. Analyze the following alert or log data and produce a structured incident summary.
+
+Include:
+- Severity: Critical / High / Medium / Low
+- Affected systems or services
+- Likely root cause (top 2–3 hypotheses)
+- Immediate containment steps (numbered)
+- Escalation recommendation
+
+Be concise. Use bullet points. Skip filler.
+
+--- ALERT / LOG DATA BELOW ---
+[PASTE YOUR ALERT OR LOG HERE]</code>
+            </div>
+        </div>
+
+        <p class="example-label">Before &amp; After</p>
+        <div class="example-box">
+            <div class="example-col before">
+                <p class="example-col-label">Before</p>
+                <p>30 minutes of engineers reading the same Splunk output, debating severity in Slack, waiting for someone to write the summary</p>
+            </div>
+            <div class="example-col after">
+                <p class="example-col-label">After</p>
+                <p>Paste the log → structured summary in 15 seconds → paste in the incident channel → team aligned immediately</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════ MOVE 2 HEADER (red) ══════════════════════ -->
+<section class="move-header-section">
+    <div class="container">
+        <div class="move-label-bar">
+            <span class="move-num-tag">Move 2</span>
+            <span class="move-header-title">Runbook &amp; SOP Generation</span>
+            <span class="move-sub-tag">Documentation</span>
+        </div>
+    </div>
+</section>
+
+<!-- Move 2 Content (cream) -->
+<section class="move-content-section">
+    <div class="container">
+        <p class="move-what">What it is: Describe a repeatable IT process to Claude and get a complete, step-by-step runbook with decision points, rollback steps, and verification checks.</p>
+        <p class="move-why">Why it matters: Institutional knowledge lives in people's heads — until it doesn't. Runbooks take hours to write well. This turns a 5-minute brain dump into a publish-ready SOP.</p>
+
+        <div class="code-block-wrapper">
+            <p class="code-label">Copy-paste prompt</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <code>You are a technical writer specializing in IT operations. Write a complete runbook for the following process.
+
+Structure it as:
+1. Overview (2 sentences)
+2. Prerequisites (tools, permissions, access required)
+3. Step-by-step procedure (numbered, with sub-steps)
+4. Decision points (if X happens → do Y)
+5. Verification steps (how to confirm success)
+6. Rollback procedure (how to undo if something goes wrong)
+7. Escalation path
+
+Use clear, imperative language ("Click...", "Run...", "Verify...").
+Assume the reader is competent but unfamiliar with this specific process.
+
+--- PROCESS TO DOCUMENT ---
+[DESCRIBE THE PROCESS HERE IN PLAIN ENGLISH]</code>
+            </div>
+        </div>
+
+        <p class="example-label">Before &amp; After</p>
+        <div class="example-box">
+            <div class="example-col before">
+                <p class="example-col-label">Before</p>
+                <p>2–3 hours to write a proper runbook. Most processes never get documented because it's always low priority — until something breaks</p>
+            </div>
+            <div class="example-col after">
+                <p class="example-col-label">After</p>
+                <p>Describe the process in plain English → full draft in under a minute → review and publish in 15 minutes</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════ MOVE 3 HEADER (red) ══════════════════════ -->
+<section class="move-header-section">
+    <div class="container">
+        <div class="move-label-bar">
+            <span class="move-num-tag">Move 3</span>
+            <span class="move-header-title">Change Request Drafting</span>
+            <span class="move-sub-tag">Change Management</span>
+        </div>
+    </div>
+</section>
+
+<!-- Move 3 Content (cream) -->
+<section class="move-content-section">
+    <div class="container">
+        <p class="move-what">What it is: Give Claude the technical details of a change and it drafts a complete CR — including risk assessment, rollback plan, testing steps, and a business impact statement.</p>
+        <p class="move-why">Why it matters: CRs are necessary but tedious. Engineers spend 45+ minutes filling out the same fields every time. This reduces it to a quick data dump and a paste — and approvers get what they need on the first pass.</p>
+
+        <div class="code-block-wrapper">
+            <p class="code-label">Copy-paste prompt</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <code>You are an IT change manager. Draft a complete change request document based on the details below.
+
+Include:
+- Change Title
+- Change Type: Standard / Normal / Emergency
+- Summary (2–3 sentences, non-technical, written for approvers)
+- Technical Description (detailed, for the implementing team)
+- Business Justification
+- Risk Assessment (High / Medium / Low with one-line reasoning)
+- Impact Analysis (systems, users, and maintenance windows affected)
+- Implementation Steps (numbered)
+- Rollback Plan (numbered, specific)
+- Test / Validation Steps
+- Recommended Change Window
+
+Be specific. Flag anything that needs the requester to fill in.
+
+--- CHANGE DETAILS ---
+[DESCRIBE WHAT YOU'RE CHANGING AND WHY]</code>
+            </div>
+        </div>
+
+        <p class="example-label">Before &amp; After</p>
+        <div class="example-box">
+            <div class="example-col before">
+                <p class="example-col-label">Before</p>
+                <p>45–60 minutes per CR. Engineers procrastinate submitting them. Approvers receive thin requests and send them back for more detail</p>
+            </div>
+            <div class="example-col after">
+                <p class="example-col-label">After</p>
+                <p>Dump the technical details → complete CR draft in minutes → reviewed and submitted in under 10 minutes. First-time approval rate goes up</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════ MOVE 4 HEADER (red) ══════════════════════ -->
+<section class="move-header-section">
+    <div class="container">
+        <div class="move-label-bar">
+            <span class="move-num-tag">Move 4</span>
+            <span class="move-header-title">Vulnerability Scan Triage</span>
+            <span class="move-sub-tag">Security Ops</span>
+        </div>
+    </div>
+</section>
+
+<!-- Move 4 Content (cream) -->
+<section class="move-content-section">
+    <div class="container">
+        <p class="move-what">What it is: Paste raw CVE or vulnerability scanner output into Claude and get a prioritized remediation roadmap — ranked by exploitability, business impact, and remediation effort.</p>
+        <p class="move-why">Why it matters: Raw scanner output is noise. A scan against hundreds of endpoints produces findings with no clear priority order. This turns that list into a "fix in this sequence" plan your team can act on immediately.</p>
+
+        <div class="code-block-wrapper">
+            <p class="code-label">Copy-paste prompt</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <code>You are a cybersecurity analyst. Analyze the following vulnerability scan output and produce a prioritized remediation plan.
+
+For each finding:
+- Assign a priority tier: P1 (Critical — fix now) / P2 (High — fix this week) / P3 (Medium — fix this sprint) / P4 (Low — backlog)
+- Explain the real-world risk in plain English (1 sentence)
+- Recommend a specific remediation action
+
+Then provide:
+- A summary table: CVE/Finding | Tier | Affected Systems | Action
+- Top 3 highest-priority quick wins (high impact, low remediation effort)
+- Any findings that can be mitigated by a compensating control instead of patching
+
+Context about our environment: [ADD RELEVANT CONTEXT — e.g., internet-facing vs internal, OS types, compliance requirements like SOC 2 or ISO 27001]
+
+--- SCAN OUTPUT BELOW ---
+[PASTE YOUR SCANNER OUTPUT HERE]</code>
+            </div>
+        </div>
+
+        <p class="example-label">Before &amp; After</p>
+        <div class="example-box">
+            <div class="example-col before">
+                <p class="example-col-label">Before</p>
+                <p>Hours of manual triage. Analysts sorting through hundreds of findings, cross-referencing CVSS scores, debating priority with no shared framework</p>
+            </div>
+            <div class="example-col after">
+                <p class="example-col-label">After</p>
+                <p>Paste the scan → P1–P4 priority table with remediation actions and quick wins pre-identified. Analysts validate instead of create</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════ MASTER PROMPT (red) ═════════════════════ -->
+<section class="master-section">
+    <div class="container">
+        <span class="outline-tag">Bonus</span>
+        <h2>The IT Context Primer</h2>
+        <p>Paste this at the start of any new Claude session. It pre-loads your environment so Claude behaves like a senior engineer on your team — no re-explaining every time.</p>
+
+        <div class="code-block-wrapper">
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                <code>You are a senior IT engineer embedded in my team. You have deep knowledge of incident response, change management, documentation, and security operations.
+
+When I give you a task:
+1. Ask clarifying questions if anything is ambiguous — do not assume
+2. Think through the full approach before acting
+3. Always include a "Risks / Watch out for" section when advising on changes
+4. Format output for non-technical stakeholders unless I specify otherwise
+5. If you're missing critical context, tell me exactly what you need
+
+My environment context:
+- Industry: [YOUR INDUSTRY]
+- Key systems: [e.g., Azure AD, Intune, CrowdStrike, ServiceNow, Jira]
+- Compliance requirements: [e.g., SOC 2, ISO 27001, HIPAA — or N/A]
+- Team size: [e.g., 5-person IT team supporting 500 users]
+
+Confirm you understand and are ready for tasks.</code>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════ CTA (cream) ══════════════════════════════ -->
+<section class="cta-section">
+    <div class="container">
+        <h2>The 4-Day Challenge</h2>
+        <p>Try one automation each day this week. By Friday, four manual processes are gone.</p>
+        <div class="challenge-grid">
+            <div class="challenge-card">
+                <span class="challenge-day">Day 1 — Mon</span>
+                <p>Run the Incident Triage prompt on the last 3 alerts you investigated manually</p>
+            </div>
+            <div class="challenge-card">
+                <span class="challenge-day">Day 2 — Tue</span>
+                <p>Pick one process with no runbook. Generate it with Claude. Publish it to your wiki</p>
+            </div>
+            <div class="challenge-card">
+                <span class="challenge-day">Day 3 — Wed</span>
+                <p>Draft your next pending change request with the CR prompt. Compare it to your current process</p>
+            </div>
+            <div class="challenge-card">
+                <span class="challenge-day">Day 4 — Thu</span>
+                <p>Feed your latest vulnerability scan into Claude. See if the prioritization matches your team's gut</p>
+            </div>
+        </div>
+        <p class="cta-note">Each prompt above is copy-paste ready. Start with Move 1.</p>
+    </div>
+</section>
+
+<footer>
+    IT Automation with Claude &nbsp;&middot;&nbsp; Free Guide &nbsp;&middot;&nbsp; No Signup Required
+</footer>
+
+<script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('visible', window.scrollY > 280);
+    });
+
+    function copyCode(btn) {
+        const code = btn.closest('.code-block').querySelector('code');
+        navigator.clipboard.writeText(code.innerText).then(() => {
+            btn.textContent = 'Copied!';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+        });
+    }
+</script>
+</body>
+</html>
